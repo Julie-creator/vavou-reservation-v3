@@ -1194,8 +1194,9 @@ addEventListener('hashchange', () => requestAnimationFrame(() => observeReveals(
 .rail a.act .dot{background:#C9AC86;transform:scale(1.5)}
 .rail .lbl{position:absolute;right:30px;top:50%;transform:translateY(-50%);white-space:nowrap;font:500 .72rem/1 system-ui,sans-serif;letter-spacing:.08em;color:#F4EDE2;background:rgba(23,19,16,.9);border:1px solid rgba(201,172,134,.35);padding:7px 11px;border-radius:30px;opacity:0;pointer-events:none;transition:opacity .2s}
 .rail a.act .lbl,.rail a:hover .lbl,.rail a:focus-visible .lbl{opacity:1}
+.rail a.nb .lbl{opacity:.62}
 .rail a:focus-visible{outline:2px solid #C9AC86;outline-offset:2px;border-radius:50%}
-@media (max-width:900px){.rail{right:6px}.rail ul{padding:8px 5px}.rail a{width:18px;height:18px}.rail .lbl{display:none}}
+@media (max-width:900px){.rail{right:6px}.rail ul{padding:8px 5px}.rail a{width:22px;height:22px}.rail .lbl{right:32px;font-size:.66rem;padding:6px 9px;letter-spacing:.04em}}
 </style>
 <script id="rail-js">
 (function(){
@@ -1229,7 +1230,7 @@ addEventListener('hashchange', () => requestAnimationFrame(() => observeReveals(
     items.forEach(function(it){ if(it.id!=='accueil'&&it.el.getBoundingClientRect().top<=y) cur=it; });
     if(window.pageYOffset<200) cur=items[0];
     items.forEach(function(it){
-      var on=it===cur; it.a.classList.toggle('act',on);
+      var on=it===cur; it.a.classList.toggle('act',on); var ix=items.indexOf(it), ci=items.indexOf(cur); it.a.classList.toggle('nb',Math.abs(ix-ci)===1);
       if(on) it.a.setAttribute('aria-current','true'); else it.a.removeAttribute('aria-current');
     });
   }
