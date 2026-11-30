@@ -69,6 +69,9 @@ export default async function handler(req, res) {
         .map(stylistId => ({ day, start, end: start + duration, stylistId }));
     });
 
+    // Succès uniquement : Vercel garde cette réponse 20 s, pour limiter les appels à Make.
+    // Les erreurs restent en 'no-store'. La vérification à la réservation reste en temps réel.
+    res.setHeader('Cache-Control', 'public, max-age=0, s-maxage=20, stale-while-revalidate=10');
     return res.status(200).json({ records });
   } catch {
     console.warn('[planning] Failed stage:', stage);
