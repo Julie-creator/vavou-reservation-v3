@@ -857,21 +857,21 @@ addEventListener('hashchange', () => requestAnimationFrame(() => observeReveals(
     </div>
     <div class="poles">
       <article class="pole">
-        <header class="pole-head reveal"><span class="num">I.</span><h3>Coupe &amp; Brushing</h3><p>La ligne, le mouvement, la tenue. Coupes femme et homme, brushings.</p></header>
+        <header class="pole-head reveal"><h3>Coupe &amp; Brushing</h3><p>La ligne, le mouvement, la tenue. Coupes femme et homme, brushings.</p></header>
         <div class="people">
           <div class="person reveal"><div class="frame"><img src="motion-photos/thyfanie.webp" alt="Portrait de Thyfanie" loading="lazy" style="object-position:center 25%"></div><h4>Thyfanie</h4><p>Coupe et brushing</p><a class="btn book" href="#reservation">Réserver</a></div>
           <div class="person reveal d1"><div class="frame"><img src="motion-photos/cladhia.webp" alt="Portrait de Cladhia" loading="lazy" style="object-position:center 25%"></div><h4>Cladhia</h4><p>Coupe et brushing</p><a class="btn book" href="#reservation">Réserver</a></div>
         </div>
       </article>
       <article class="pole">
-        <header class="pole-head reveal"><span class="num">II.</span><h3>Couleur &amp; Technique</h3><p>Couleurs racines et balayages, du naturel au plus audacieux.</p></header>
+        <header class="pole-head reveal"><h3>Couleur &amp; Technique</h3><p>Couleurs racines et balayages, du naturel au plus audacieux.</p></header>
         <div class="people">
           <div class="person reveal"><div class="frame"><img src="motion-photos/romane.webp" alt="Portrait de Romane" loading="lazy" style="object-position:center 25%"></div><h4>Romane</h4><p>Couleur et technique</p><a class="btn book" href="#reservation">Réserver</a></div>
           <div class="person reveal d1"><div class="frame"><img src="motion-photos/cyndhi.webp" alt="Portrait de Cyndhi" loading="lazy" style="object-position:center 25%"></div><h4>Cyndhi</h4><p>Couleur et technique</p><a class="btn book" href="#reservation">Réserver</a></div>
         </div>
       </article>
       <article class="pole">
-        <header class="pole-head reveal"><span class="num">III.</span><h3>Barbier</h3><p>Coupes homme, tailles de barbe et le duo coupe + barbe.</p></header>
+        <header class="pole-head reveal"><h3>Barbier</h3><p>Coupes homme, tailles de barbe et le duo coupe + barbe.</p></header>
         <div class="people">
           <div class="person reveal"><div class="frame"><img src="motion-photos/vincent.webp" alt="Portrait de Vincent" loading="lazy" style="object-position:center 25%"></div><h4>Vincent</h4><p>Barbier</p><a class="btn book" href="#reservation">Réserver</a></div>
           <div class="person reveal d1"><div class="frame"><img src="motion-photos/cyril.webp" alt="Portrait de Cyril" loading="lazy" style="object-position:center 25%"></div><h4>Cyril</h4><p>Barbier</p><a class="btn book" href="#reservation">Réserver</a></div>
@@ -1092,7 +1092,7 @@ addEventListener('hashchange', () => requestAnimationFrame(() => observeReveals(
           <li>Durées et tarifs affichés avant validation</li>
           <li>L’essai de 18 nuances dans le Studio Couleur</li>
         </ul>
-        <div class="status"><span class="tag tag-illu" style="color:var(--dore);border-color:var(--dore)">Disponible</span></div>
+        <div class="status" style="display:flex;flex-direction:column;align-items:flex-start;gap:14px"><span class="tag tag-illu" style="color:var(--dore);border-color:var(--dore)">Disponible</span><span style="display:flex;flex-wrap:wrap;gap:10px"><a class="btn book" href="#reservation">Réserver mon instant</a><a class="btn book" href="#color-lab">Essayer le Studio Couleur</a></span></div>
       </article>
       <article class="priv soon reveal d1" id="cercle">
         <span class="num">02</span><h3>Le cercle VAVOU</h3><p>Une relation au long cours avec la maison. Son contenu est en cours de préparation et sera dévoilé ici.</p>
@@ -1242,6 +1242,24 @@ addEventListener('hashchange', () => requestAnimationFrame(() => observeReveals(
   window.addEventListener('scroll',req,{passive:true}); window.addEventListener('resize',req);
   window.addEventListener('hashchange',function(){setTimeout(update,50)});
   setTimeout(update,200); update();
+})();
+</script>
+<script id="align-js">
+(function(){
+  /* Après un clic de menu (#section), les photos se chargent et décalent la page : on réaligne la section une fois la page stabilisée. */
+  var timers=[], cancelled=false;
+  function cancel(){ cancelled=true; timers.forEach(clearTimeout); timers=[]; }
+  ['wheel','touchstart','keydown','mousedown'].forEach(function(ev){ window.addEventListener(ev,cancel,{passive:true}); });
+  function realign(){
+    var id=decodeURIComponent(location.hash.slice(1));
+    if(!id||id==='reservation'||id==='accueil') return;
+    var el=document.getElementById(id); if(!el) return;
+    cancelled=false; timers.forEach(clearTimeout);
+    timers=[600,1400,2400].map(function(ms){ return setTimeout(function(){ if(!cancelled&&location.hash.slice(1)===id) el.scrollIntoView(); },ms); });
+    /* le déclenchement par un clic sur la page ne doit pas annuler le réalignement */
+  }
+  window.addEventListener('hashchange',function(){ cancelled=false; realign(); });
+  document.addEventListener('click',function(e){ var a=e.target.closest&&e.target.closest('a[href^="#"]'); if(a) setTimeout(function(){cancelled=false;},0); },true);
 })();
 </script>
 </body>
