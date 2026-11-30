@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+
+<html lang="fr">
+<head>
+<meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/>
+<meta content="Choisissez votre prestation et réservez chez Vavou Coiffure." name="description"/>
+<title>Vavou Coiffure · Réservation</title>
+<link href="style.css" rel="stylesheet"/><script src="app.mjs" type="module"></script>
+<link href="motion.css" rel="stylesheet"/>
+</head>
+<body>
+<header><div class="bar wrap">
+<a aria-label="Vavou Coiffure, accueil" class="brand" href="#accueil"><img alt="Vavou Coiffure" height="55" src="logo.webp" width="85"/>VAVOU</a>
+<nav aria-label="Navigation principale"><a href="#salon">Le salon</a><a href="#equipe">L’équipe</a><a href="#prestations">Tarifs</a><a href="#color-lab">Color Lab</a></nav>
+</div></header>
+<main id="accueil">
+<div id="public">
+<section class="hero"><div class="orbit"><svg aria-hidden="true" viewbox="0 0 360 360"><defs><path d="M 180,180 m -132,0 a 132,132 0 1,1 264,0 a 132,132 0 1,1 -264,0" id="circletext"></path></defs><circle cx="338.0" cy="180.0" r="1.6"></circle><circle cx="316.8" cy="259.0" r="1.6"></circle><circle cx="259.0" cy="316.8" r="1.6"></circle><circle cx="180.0" cy="338.0" r="1.6"></circle><circle cx="101.0" cy="316.8" r="1.6"></circle><circle cx="43.2" cy="259.0" r="1.6"></circle><circle cx="22.0" cy="180.0" r="1.6"></circle><circle cx="43.2" cy="101.0" r="1.6"></circle><circle cx="101.0" cy="43.2" r="1.6"></circle><circle cx="180.0" cy="22.0" r="1.6"></circle><circle cx="259.0" cy="43.2" r="1.6"></circle><circle cx="316.8" cy="101.0" r="1.6"></circle><text><textpath href="#circletext">COUPE · COULEUR · STYLE · SOIN · BARBIER · CRÉATIVITÉ</textpath></text></svg><img alt="Coiffage" src="coiffage.webp"><img alt="Soin" src="soins.webp"/></img></div><button class="orbit-control" onclick="const p=this.parentElement.classList.toggle('paused'); this.textContent=p?'Reprendre':'Pause'" type="button">Pause</button>
+<div class="intro"><h1>Votre style. En mouvement.</h1><p class="lead">Coiffure, couleur et barbier. Prenez le temps de vous faire plaisir.</p><a class="button" href="#reservation">Prendre rendez-vous</a></div>
+<div aria-label="Maquette de la façade du salon, entourée de fleurs printanières" class="spring-photo facade-printemps" role="img"></div>
+</section>
+<section class="wrap motion-salon" id="salon"><h2>Le salon</h2><p class="lead">Un lieu pour prendre soin de vous. Du mardi au samedi, de 9 h à 19 h.</p><div class="motion-gallery"><figure><img alt="Façade fleurie du salon" src="motion-photos/facade.webp"/><figcaption>Bienvenue chez Vavou</figcaption></figure><figure><img alt="Intérieur du salon de coiffure" src="motion-photos/interieur.webp"/><figcaption>Le salon de coiffure</figcaption></figure><figure><img alt="Fauteuils et bouquets de l’espace détente" src="motion-photos/detente.webp"/><figcaption>Votre espace de détente</figcaption></figure></div><p class="hint">Visuels d’illustration</p></section>
+<section class="wrap equipe-printemps" id="equipe"><h2>Notre équipe</h2>
+<ul class="portraits"><li><img alt="Portrait illustratif de Thyfanie" class="motion-portrait" src="motion-photos/thyfanie.webp"/><h3>Thyfanie</h3><p>Coupe et brushing</p></li>
+<li><img alt="Portrait illustratif de Cladhia" class="motion-portrait" src="motion-photos/cladhia.webp"/><h3>Cladhia</h3><p>Coupe et brushing</p></li>
+<li><img alt="Portrait illustratif de Romane" class="motion-portrait" src="motion-photos/romane.webp"/><h3>Romane</h3><p>Couleur et technique</p></li>
+<li><img alt="Portrait illustratif de Cyndhi" class="motion-portrait" src="motion-photos/cyndhi.webp"/><h3>Cyndhi</h3><p>Couleur et technique</p></li>
+<li><img alt="Portrait illustratif de Vincent" class="motion-portrait" src="motion-photos/vincent.webp"/><h3>Vincent</h3><p>Barbier</p></li>
+<li><img alt="Portrait illustratif de Cyril" class="motion-portrait" src="motion-photos/cyril.webp"/><h3>Cyril</h3><p>Barbier</p></li></ul>
+<p class="hint">Visuels d’illustration</p>
+</section>
+<section class="wrap" id="color-lab" style="padding:40px 0"><div style="border:1px solid var(--line);border-radius:18px;padding:clamp(24px,5vw,60px);background:#151f30"><p style="color:#d9b36b;letter-spacing:.18em">VAVOU / ATELIER CRÉATIF</p><h2>Votre couleur, votre signature.</h2><p class="lead">Explorez 18 nuances sur votre portrait avant de choisir votre prochaine coloration.</p><div style="display:flex;gap:10px;flex-wrap:wrap;margin:24px 0" aria-hidden="true"><span style="background:#593323;width:38px;height:38px;border-radius:50%;display:inline-block"></span><span style="background:#d9b36b;width:38px;height:38px;border-radius:50%;display:inline-block"></span><span style="background:#b45023;width:38px;height:38px;border-radius:50%;display:inline-block"></span><span style="background:#8d3049;width:38px;height:38px;border-radius:50%;display:inline-block"></span><span style="background:#be799c;width:38px;height:38px;border-radius:50%;display:inline-block"></span><span style="background:#763c79;width:38px;height:38px;border-radius:50%;display:inline-block"></span></div><a class="button" href="color-lab.html">Découvrir Color Lab</a></div></section><section class="wrap catalogue" id="prestations"><h2>Prestations et tarifs</h2><div id="catalogue"></div><p class="hint">Couleur racine et balayage · Supplément de 10 € si les cheveux dépassent les omoplates.</p></section>
+</div>
+<section class="booking" hidden="" id="reservation">
+<div class="wrap">
+<a class="back-link" href="#accueil">← Retour à l’accueil</a>
+<div class="booking-grid">
+<figure class="booking-photo"><img alt="Coiffage d’une cliente chez Vavou Coiffure" src="coiffage.webp"/><figcaption>Du mardi au samedi, de 9 h à 19 h</figcaption></figure>
+<details class="card booking-panel" id="booking-panel">
+<summary><h1>Réserver un rendez-vous</h1></summary>
+<form id="booking-form">
+<p class="demo">Démonstration · Utilisez des coordonnées fictives.</p>
+<fieldset><legend>Ton rendez-vous</legend><div class="fields">
+<label>Prestation<select name="service" required=""></select></label>
+<label>Coiffeur<select name="stylist" required=""></select></label>
+</div>
+<label class="check" hidden="" id="length-option"><input name="longHair" type="checkbox"/> Cheveux au-delà des omoplates (+10 €)</label>
+<div class="fields"><label>Date<input aria-describedby="availability" name="day" required="" type="date"/></label><label>Heure<select aria-describedby="availability" name="time" required=""></select></label></div>
+<p aria-live="polite" class="hint" id="availability"></p></fieldset>
+<div aria-live="polite" class="total"><div><span class="total-label">Total estimé</span><span id="duration"></span></div><span id="price"></span></div>
+<fieldset><legend>Tes coordonnées</legend>
+<label>Nom complet<input autocomplete="name" maxlength="100" name="name" placeholder="Ex. Camille Martin" required=""/></label>
+<div class="fields"><label>Téléphone<input autocomplete="tel" maxlength="30" name="phone" placeholder="Ex. 06 00 00 00 00" required="" type="tel"/></label><label>E-mail<input autocomplete="email" maxlength="160" name="email" placeholder="Ex. camille@example.com" required="" type="email"/></label></div>
+</fieldset>
+<p class="error" id="error" role="alert"></p>
+<button type="submit">Valider la réservation</button>
+</form>
+<div hidden="" id="confirmation" tabindex="-1"><h2>Demande enregistrée</h2><p id="receipt"></p><p class="hint">Cette réservation de démonstration est enregistrée dans le planning du salon.</p><button id="book-again" type="button">Nouvelle réservation</button></div>
+</details>
+</div></div>
+</section>
+</main>
+<footer><div class="wrap">Vavou Coiffure <span>Du mardi au samedi · 9 h – 19 h</span><a href="gerante-demo.html" style="color:inherit">Espace gérante</a></div></footer>
+</body></html>

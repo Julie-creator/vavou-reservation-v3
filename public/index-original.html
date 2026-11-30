@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Choisissez votre prestation et réservez chez Vavou Coiffure.">
+<title>Vavou Coiffure · Réservation</title>
+<link rel="stylesheet" href="style.css"><script type="module" src="app.mjs"></script>
+</head>
+<body>
+<header><div class="bar wrap">
+<a class="brand" href="#accueil" aria-label="Vavou Coiffure, accueil"><img src="logo.webp" alt="Vavou Coiffure" width="85" height="55"></a>
+<nav aria-label="Navigation principale"><a href="#salon">Le salon</a><a href="#equipe">L’équipe</a><a href="#prestations">Tarifs</a></nav>
+</div></header>
+<main id="accueil">
+<div id="public">
+<section class="hero">
+<div class="intro"><h1>Votre style,<br>votre moment</h1><p class="lead">Coiffure, couleur et barbier. Prenez le temps de vous faire plaisir.</p><a class="button" href="#reservation">Prendre rendez-vous</a></div>
+<div class="spring-photo facade-printemps" role="img" aria-label="Maquette de la façade du salon, entourée de fleurs printanières"></div>
+</section>
+<section id="salon" class="wrap salon-printemps">
+<div class="spring-photo interieur" role="img" aria-label="Maquette de l’intérieur du salon, avec bouquets et fauteuils de détente"></div>
+<div><h2>Le salon</h2><p>Prenez le temps de souffler.</p><p>Du mardi au samedi, de 9 h à 19 h.</p></div>
+</section>
+<section id="equipe" class="wrap equipe-printemps"><h2>Notre équipe</h2>
+<ul class="portraits"><li><div class="spring-photo thyfanie" aria-hidden="true"></div><h3>Thyfanie</h3><p>Coupe et brushing</p></li>
+<li><div class="spring-photo cladhia" aria-hidden="true"></div><h3>Cladhia</h3><p>Coupe et brushing</p></li>
+<li><div class="spring-photo romane" aria-hidden="true"></div><h3>Romane</h3><p>Couleur et technique</p></li>
+<li><div class="spring-photo cyndhi" aria-hidden="true"></div><h3>Cyndhi</h3><p>Couleur et technique</p></li>
+<li><div class="spring-photo vincent" aria-hidden="true"></div><h3>Vincent</h3><p>Barbier</p></li>
+<li><div class="spring-photo cyril" aria-hidden="true"></div><h3>Cyril</h3><p>Barbier</p></li></ul>
+<p class="hint">Visuels d’illustration</p>
+</section>
+<section class="wrap catalogue" id="prestations"><h2>Prestations et tarifs</h2><div id="catalogue"></div><p class="hint">Couleur racine et balayage · Supplément de 10 € si les cheveux dépassent les omoplates.</p></section>
+</div>
+<section id="reservation" class="booking" hidden>
+<div class="wrap">
+<a class="back-link" href="#accueil">← Retour à l’accueil</a>
+<div class="booking-grid">
+<figure class="booking-photo"><img src="coiffage.webp" alt="Coiffage d’une cliente chez Vavou Coiffure"><figcaption>Du mardi au samedi, de 9 h à 19 h</figcaption></figure>
+<details class="card booking-panel" id="booking-panel">
+<summary><h1>Réserver un rendez-vous</h1></summary>
+<form id="booking-form">
+<p class="demo">Démonstration · Utilisez des coordonnées fictives.</p>
+<fieldset><legend>Ton rendez-vous</legend><div class="fields">
+<label>Prestation<select name="service" required></select></label>
+<label>Coiffeur<select name="stylist" required></select></label>
+</div>
+<label class="check" id="length-option" hidden><input name="longHair" type="checkbox"> Cheveux au-delà des omoplates (+10 €)</label>
+<div class="fields"><label>Date<input name="day" type="date" required aria-describedby="availability"></label><label>Heure<select name="time" required aria-describedby="availability"></select></label></div>
+<p id="availability" class="hint" aria-live="polite"></p></fieldset>
+<div class="total" aria-live="polite"><div><span class="total-label">Total estimé</span><span id="duration"></span></div><span id="price"></span></div>
+<fieldset><legend>Tes coordonnées</legend>
+<label>Nom complet<input name="name" autocomplete="name" required maxlength="100" placeholder="Ex. Camille Martin"></label>
+<div class="fields"><label>Téléphone<input name="phone" type="tel" autocomplete="tel" required maxlength="30" placeholder="Ex. 06 00 00 00 00"></label><label>E-mail<input name="email" type="email" autocomplete="email" required maxlength="160" placeholder="Ex. camille@example.com"></label></div>
+</fieldset>
+<p id="error" class="error" role="alert"></p>
+<button type="submit">Valider la réservation</button>
+</form>
+<div id="confirmation" hidden tabindex="-1"><h2>Demande enregistrée</h2><p id="receipt"></p><p class="hint">Cette réservation de démonstration est enregistrée dans le planning du salon.</p><button id="book-again" type="button">Nouvelle réservation</button></div>
+</details>
+</div></div>
+</section>
+
+</main>
+<footer><div class="wrap">Vavou Coiffure <span>Du mardi au samedi · 9 h – 19 h</span></div></footer>
+</body></html>
