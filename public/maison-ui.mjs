@@ -233,6 +233,7 @@ const diag = $('#diag-form');
 if (diag) {
   const out = $('#diag-result');
   const recommend = ({ envie, pour, longueur }) => {
+    if (envie === 'barbe' && pour === 'femme') return { id: 'coupe-femme', title: 'Coupe femme', text: 'Les soins barbe sont réservés à nos barbiers. Pour vous, voici notre coupe sur mesure et son coiffage.' };
     if (envie === 'barbe') return { id: 'coupe-barbe', title: 'Coupe + barbe', text: 'Le duo complet de nos barbiers. Pour la barbe seule, choisissez « Coupe barbe ».' };
     if (envie === 'couleur') return { id: 'racine', title: 'Couleur racine', text: 'Pour raviver ou changer de teinte. Essayez d’abord vos nuances dans le Studio Couleur.', studio: true };
     if (envie === 'reflets') return { id: 'balayage', title: 'Balayage', text: 'Des reflets fondus et naturels, peints à main levée par nos coloristes.', studio: true };
@@ -251,12 +252,14 @@ if (diag) {
     out.replaceChildren();
     const h = document.createElement('h4'); h.textContent = r.title;
     const p = document.createElement('p'); p.textContent = r.text + (long ? ' Pour des cheveux au-delà des omoplates, un supplément de 10 € s’applique.' : '');
+    const L = { courts: 'courtes', mi: 'mi-longues', longs: 'au-delà des omoplates' };
+    const recap = document.createElement('p'); recap.style.cssText = 'font-size:.85rem;opacity:.75;margin:0 0 14px'; recap.textContent = 'Pour : ' + (data.pour === 'homme' ? 'coupe homme' : 'coupe femme') + ' · Longueurs : ' + L[data.longueur];
     const actions = document.createElement('div'); actions.style.cssText = 'display:flex;flex-wrap:wrap;gap:12px';
     const book = document.createElement('a'); book.className = 'btn'; book.href = '#reservation'; book.dataset.service = r.id; book.textContent = 'Réserver ce rituel →';
     actions.append(book);
     if (r.studio) { const s = document.createElement('a'); s.className = 'btn'; s.href = 'color-lab.html'; s.textContent = 'Essayer une nuance'; actions.append(s); }
     const kicker = document.createElement('p'); kicker.className = 'kicker'; kicker.style.marginBottom = '10px'; kicker.textContent = 'Notre suggestion';
-    out.append(kicker, h, p, actions);
+    out.append(kicker, h, recap, p, actions);
     out.classList.add('is-visible');
   });
   diag.addEventListener('submit', e => e.preventDefault());
