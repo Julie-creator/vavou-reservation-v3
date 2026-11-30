@@ -178,7 +178,7 @@ function buildRituals() {
     card.className = 'ritual reveal' + (info.feature ? ' feature' : '') + (index % 3 ? ` d${index % 3}` : '');
     card.dataset.cat = info.cat;
     card.innerHTML = `
-      <div class="frame"><img src="images/maison/${info.img}.webp" alt="" loading="lazy"><span class="illu">Illustration</span></div>
+      <div class="frame"><img src="images/maison/${info.img}.webp" alt="" loading="lazy"></div>
       <div class="body">
         <span class="cat"></span><h3></h3><p></p>
         <div class="meta"><span class="dur"></span><span class="price"><small>dès</small></span></div>
@@ -277,7 +277,7 @@ if (lightbox) {
     img.alt = source.alt;
     cap.textContent = tile.dataset.caption;
     const small = document.createElement('small');
-    small.textContent = tile.dataset.sub + ' · Visuel d’illustration';
+    small.textContent = tile.dataset.sub;
     cap.append(small);
     lastFocus = tile;
     lightbox.classList.add('is-open');
